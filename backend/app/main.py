@@ -1,3 +1,4 @@
+import mimetypes
 from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI
@@ -7,6 +8,10 @@ from fastapi.staticfiles import StaticFiles
 
 from app.db import USE_POSTGRES, get_db_connection, init_database
 from app.routers import auth, inquiries, products
+
+# Vercel 的 Python 3.12 環境不認得 .webp，會把圖片標成 application/octet-stream，
+# 所以手動告訴它 .webp 是圖片
+mimetypes.add_type("image/webp", ".webp")
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 FRONTEND_DIR = ROOT_DIR / "frontend"
